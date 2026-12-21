@@ -1,0 +1,73 @@
+meta {
+  name: 16 - update orders status copy
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/admin/orders/:order_id/status
+  body: json
+  auth: bearer
+}
+
+params:path {
+  order_id: 2
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "status": "paid"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## PATCH /api/admin/orders/:order_id/status
+  
+  The status dropdown in the back office · **admin** body: `{ "status": "paid" }` · valid values `pending` `paid` `shipped` `completed` `cancelled`
+  
+  Answers `200` with the updated order
+  
+  ```json
+  {
+    "data": {
+      "id": 2,
+      "status": "paid",
+      "total_satang": 79900,
+      "created_at": "2026-12-12T10:30:00Z",
+      "items": [
+        {
+          "product_id": 1,
+          "product_name": "กาแฟอาราบิก้าดอยช้าง 250 กรัม",
+          "price_satang": 32000,
+          "quantity": 2
+        },
+        {
+          "product_id": 4,
+          "product_name": "ชาไทยปรุงสำเร็จ 400 กรัม",
+          "price_satang": 15900,
+          "quantity": 1
+        }
+      ]
+    }
+  }
+  ```
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | The status isn't one of these 5 values | `400` | `validation_error` |
+  | No order with this number | `400` | `validation_error` |
+  | No token | `401` | `unauthorized` |
+  | A customer's token | `403` | `forbidden` |
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

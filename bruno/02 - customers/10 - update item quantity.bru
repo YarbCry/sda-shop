@@ -1,0 +1,77 @@
+meta {
+  name: 10 - update item quantity
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/cart/items/:product_id
+  body: json
+  auth: bearer
+}
+
+params:path {
+  product_id: 1
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "product_id" : 1,
+    "quantity" : 15
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## PATCH /api/cart/items/:product_id
+  
+  The + / − buttons on the cart page · private Uses `PATCH` because only the `quantity` field changes. body: `{ "quantity": 3 }`
+  
+  Answers `200` with the latest cart (same shape as endpoint 8). Example after changing `product_id` 1 to 3 items
+  
+  ```json
+  {
+    "data": {
+      "items": [
+        {
+          "product_id": 1,
+          "slug": "doi-chang-arabica",
+          "name": "กาแฟอาราบิก้าดอยช้าง 250 กรัม",
+          "image_url": "/images/coffee.svg",
+          "price_satang": 32000,
+          "stock": 40,
+          "quantity": 3
+        },
+        {
+          "product_id": 4,
+          "slug": "thai-milk-tea-mix",
+          "name": "ชาไทยปรุงสำเร็จ 400 กรัม",
+          "image_url": "/images/tea.svg",
+          "price_satang": 15900,
+          "stock": 80,
+          "quantity": 1
+        }
+      ],
+      "total_satang": 111900
+    }
+  }
+  ```
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | This product isn't in the cart | `400` | `validation_error` |
+  | `quantity` less than 1 (to remove it, use DELETE) | `400` | `validation_error` |
+  | More than the stock | `409` | `out_of_stock` |
+  | No token | `401` | `unauthorized` |
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

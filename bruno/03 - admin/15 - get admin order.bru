@@ -1,0 +1,88 @@
+meta {
+  name: 15 - get admin order
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/admin/orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## GET /api/admin/orders
+  
+  Back office: orders · **admin** Same as endpoint 13, but sees everyone's orders, with `customer` saying who ordered
+  
+  Answers `200`
+  
+  ```json
+  {
+    "data": [
+      {
+        "id": 3,
+        "status": "pending",
+        "total_satang": 19900,
+        "created_at": "2026-12-12T11:05:00Z",
+        "items": [
+          {
+            "product_id": 7,
+            "product_name": "ทุเรียนทอดกรอบ 100 กรัม",
+            "price_satang": 19900,
+            "quantity": 1
+          }
+        ],
+        "customer": {
+          "id": 3,
+          "name": "Suda Rakdee",
+          "email": "suda@example.com"
+        }
+      },
+      {
+        "id": 2,
+        "status": "pending",
+        "total_satang": 79900,
+        "created_at": "2026-12-12T10:30:00Z",
+        "items": [
+          {
+            "product_id": 1,
+            "product_name": "กาแฟอาราบิก้าดอยช้าง 250 กรัม",
+            "price_satang": 32000,
+            "quantity": 2
+          },
+          {
+            "product_id": 4,
+            "product_name": "ชาไทยปรุงสำเร็จ 400 กรัม",
+            "price_satang": 15900,
+            "quantity": 1
+          }
+        ],
+        "customer": {
+          "id": 2,
+          "name": "Somchai Jaidee",
+          "email": "somchai@example.com"
+        }
+      }
+    ]
+  }
+  ```
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | No orders yet | `200` | `"data": []` |
+  | No token | `401` | `unauthorized` |
+  | A customer's token | `403` | `forbidden` |
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

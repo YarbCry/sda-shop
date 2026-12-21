@@ -1,0 +1,72 @@
+meta {
+  name: 17 - create product
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/admin/products
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Doi Mae Salong Oolong Tea 100 g",
+    "slug": "oolong-mae-salong",
+    "description": "Light oolong tea with a floral aroma",
+    "price_satang": 50000,
+    "stock": 100,
+    "category_id": 2,
+    "image_url": "/images/tea.svg",
+    "is_featured": true
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## POST /api/admin/products
+  
+  Back office: add a product · **admin** The page lets you type the price in baht, then converts it to satang before sending (฿500 → `50000`)
+  
+  Answers `201` with the created product (same shape as endpoint 4)
+  
+  ```json
+  {
+    "data": {
+      "id": 13,
+      "slug": "oolong-mae-salong",
+      "name": "Doi Mae Salong Oolong Tea 100 g",
+      "description": "Light oolong tea with a floral aroma",
+      "price_satang": 50000,
+      "stock": 100,
+      "image_url": "/images/tea.svg",
+      "is_featured": true,
+      "category": {
+        "id": 2,
+        "slug": "tea",
+        "name": "ชา"
+      }
+    }
+  }
+  ```
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | Missing data, or a negative price | `400` | `validation_error` |
+  | No category with this `category_id` | `400` | `validation_error` |
+  | The slug duplicates another product (sending it a 2nd time) | `409` | `slug_taken` |
+  | No token | `401` | `unauthorized` |
+  | A customer's token | `403` | `forbidden` |
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

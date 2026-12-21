@@ -1,0 +1,66 @@
+meta {
+  name: 14 - get order detail
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/orders/:order_id
+  body: json
+  auth: bearer
+}
+
+params:path {
+  order_id: 2
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## GET /api/orders/:order_id
+  
+  Order detail page `/orders/2` · private
+  
+  Answers `200`
+  
+  ```json
+  {
+    "data": {
+      "id": 2,
+      "status": "pending",
+      "total_satang": 79900,
+      "created_at": "2026-12-12T10:30:00Z",
+      "items": [
+        {
+          "product_id": 1,
+          "product_name": "กาแฟอาราบิก้าดอยช้าง 250 กรัม",
+          "price_satang": 32000,
+          "quantity": 2
+        },
+        {
+          "product_id": 4,
+          "product_name": "ชาไทยปรุงสำเร็จ 400 กรัม",
+          "price_satang": 15900,
+          "quantity": 1
+        }
+      ]
+    }
+  }
+  ```
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | It's someone else's order | `403` | `forbidden` |
+  | No order with this number | `400` | `validation_error` |
+  | No token | `401` | `unauthorized` |
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

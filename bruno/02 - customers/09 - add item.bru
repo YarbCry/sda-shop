@@ -1,0 +1,45 @@
+meta {
+  name: 09 - add item
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/cart/items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "product_id" : 1,
+    "quantity" : 15
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## POST /api/cart/items
+  
+  The "add to cart" button on the product detail page · private body: `{ "product_id": 1, "quantity": 2 }` · if this product is already in the cart, add to the quantity
+  
+  Answers `201` with no body
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | `quantity` less than 1 | `400` | `validation_error` |
+  | No product with this `product_id` | `400` | `validation_error` |
+  | Not enough stock (try `product_id` 11, the ceramic mug, stock 0) | `409` | `out_of_stock` |
+  | No token | `401` | `unauthorized` |
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

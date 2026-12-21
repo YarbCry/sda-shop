@@ -1,0 +1,64 @@
+meta {
+  name: 01 - featured product
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/products/featured
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## GET /api/products/featured
+  
+  Home page, "featured products" section · public Answers `200` with only the products where `is_featured = true` (the example shows 2)
+  
+  ```json
+  {
+    "data": [
+      {
+        "id": 1,
+        "slug": "doi-chang-arabica",
+        "name": "กาแฟอาราบิก้าดอยช้าง 250 กรัม",
+        "description": "คั่วกลาง หอมถั่วและช็อกโกแลต",
+        "price_satang": 32000,
+        "stock": 40,
+        "image_url": "/images/coffee.svg",
+        "is_featured": true,
+        "category": {
+          "id": 1,
+          "slug": "coffee",
+          "name": "กาแฟ"
+        }
+      },
+      {
+        "id": 3,
+        "slug": "cold-brew-bottle",
+        "name": "โคลด์บรูว์ขวด 350 มล.",
+        "description": "สกัดเย็น 18 ชั่วโมง",
+        "price_satang": 8900,
+        "stock": 60,
+        "image_url": "/images/coffee.svg",
+        "is_featured": true,
+        "category": {
+          "id": 1,
+          "slug": "coffee",
+          "name": "กาแฟ"
+        }
+      }
+    ]
+  }
+  ```
+  
+  No featured products at all → `200` with `"data": []`
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

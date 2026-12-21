@@ -1,0 +1,97 @@
+meta {
+  name: 03 - product search
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/products?page=&limit=&category=&q=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 
+  limit: 
+  category: 
+  q: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## GET /api/products?page=&limit=&category=&q=
+  
+  Product list page · public
+  
+  | query | Meaning | If not sent |
+  | --- | --- | --- |
+  | `page` | Which page, starting at 1 | 1 |
+  | `limit` | How many items per page (the page sends 8) | 8 |
+  | `category` | Category slug, such as `coffee` | All categories |
+  | `q` | Search word in the product name | No filtering |
+  
+  Answers `200`. Example for `?page=1&limit=8&category=coffee`
+  
+  ```json
+  {
+    "data": [
+      {
+        "id": 1,
+        "slug": "doi-chang-arabica",
+        "name": "กาแฟอาราบิก้าดอยช้าง 250 กรัม",
+        "description": "คั่วกลาง หอมถั่วและช็อกโกแลต",
+        "price_satang": 32000,
+        "stock": 40,
+        "image_url": "/images/coffee.svg",
+        "is_featured": true,
+        "category": { "id": 1, "slug": "coffee", "name": "กาแฟ" }
+      },
+      {
+        "id": 2,
+        "slug": "chiang-rai-espresso",
+        "name": "เอสเพรสโซ่เบลนด์เชียงราย 500 กรัม",
+        "description": "คั่วเข้ม เหมาะกับนมสด",
+        "price_satang": 45000,
+        "stock": 25,
+        "image_url": "/images/coffee.svg",
+        "is_featured": false,
+        "category": { 
+          "id": 1, 
+          "slug": "coffee", 
+          "name": "กาแฟ" 
+        }
+      },
+      {
+        "id": 3,
+        "slug": "cold-brew-bottle",
+        "name": "โคลด์บรูว์ขวด 350 มล.",
+        "description": "สกัดเย็น 18 ชั่วโมง",
+        "price_satang": 8900,
+        "stock": 60,
+        "image_url": "/images/coffee.svg",
+        "is_featured": true,
+        "category": { "id": 1, "slug": "coffee", "name": "กาแฟ" }
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "limit": 8,
+      "total": 3
+    }
+  }
+  ```
+  
+  `meta.total` is the total number of products that match. The page works out the number of pages from `total / limit` itself
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | Searched and found nothing | `200` | `"data": []` and `"total": 0` |
+  | `page` or `limit` is not a number | `400` | `invalid_query` |
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

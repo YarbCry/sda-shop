@@ -1,0 +1,55 @@
+meta {
+  name: 04 - product detail
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/products/:product_slug
+  body: none
+  auth: inherit
+}
+
+params:path {
+  product_slug: doi-chang-arabica
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## GET /api/products/:product_slug
+  
+  Product detail page `/products/doi-chang-arabica` · public Uses the **slug** (the name in the URL), not the id, because the page already has the slug from the URL
+  
+  Answers `200`
+  
+  ```json
+  {
+    "data": {
+      "id": 1,
+      "slug": "doi-chang-arabica",
+      "name": "กาแฟอาราบิก้าดอยช้าง 250 กรัม",
+      "description": "คั่วกลาง หอมถั่วและช็อกโกแลต",
+      "price_satang": 32000,
+      "stock": 40,
+      "image_url": "/images/coffee.svg",
+      "is_featured": true,
+      "category": {
+        "id": 1,
+        "slug": "coffee",
+        "name": "กาแฟ"
+      }
+    }
+  }
+  ```
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | No product with this slug | `400` | `validation_error` |
+  
+  `404` has only one use: this API endpoint doesn't exist yet. The backend doesn't have this endpoint yet, so getting `404` is normal
+}

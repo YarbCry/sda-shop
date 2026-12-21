@@ -1,0 +1,64 @@
+meta {
+  name: 08 - get cart
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/cart
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## GET /api/cart
+  
+  Cart page · private
+  
+  Answers `200`
+  
+  ```json
+  {
+    "data": {
+      "items": [
+        {
+          "product_id": 1,
+          "slug": "doi-chang-arabica",
+          "name": "กาแฟอาราบิก้าดอยช้าง 250 กรัม",
+          "image_url": "/images/coffee.svg",
+          "price_satang": 32000,
+          "stock": 40,
+          "quantity": 2
+        },
+        {
+          "product_id": 4,
+          "slug": "thai-milk-tea-mix",
+          "name": "ชาไทยปรุงสำเร็จ 400 กรัม",
+          "image_url": "/images/tea.svg",
+          "price_satang": 15900,
+          "stock": 80,
+          "quantity": 1
+        }
+      ],
+      "total_satang": 79900
+    }
+  }
+  ```
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | Empty cart | `200` | `"items": []` and `"total_satang": 0` |
+  | No token | `401` | `unauthorized` |
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

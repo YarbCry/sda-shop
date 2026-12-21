@@ -1,0 +1,40 @@
+meta {
+  name: 11 - delete item
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/cart/items/:product_id
+  body: json
+  auth: bearer
+}
+
+params:path {
+  product_id: 1
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## DELETE /api/cart/items/:product_id
+  
+  The delete button on the cart page · private · no body
+  
+  Answers `204 No Content` (success, no body). The page reloads the cart itself
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | This product isn't in the cart | `400` | `validation_error` |
+  | No token | `401` | `unauthorized` |
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}

@@ -1,0 +1,64 @@
+meta {
+  name: 06 - login
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "sengphachan@test.com",
+    "password": "123456"
+  }
+}
+
+script:post-response {
+  // Keep the token for requests that need login
+  if (res.status === 200) {
+    bru.setVar("token", res.body.data.token);
+  } else {
+    // No backend yet: use a fake token for now so private endpoints can be called
+    bru.setVar("token", "mock_token_1111111");
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
+
+docs {
+  ## POST /api/auth/login
+  
+  Login page · public body: `{ "email", "password" }`
+  
+  Answers `200`
+  
+  ```json
+  {
+    "data": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example.example",
+      "user": {
+        "id": 2,
+        "email": "somchai@example.com",
+        "name": "Somchai Jaidee",
+        "role": "customer"
+      }
+    }
+  }
+  ```
+  
+  | Case | Status | Code |
+  | --- | --- | --- |
+  | Wrong email or password | `401` | `invalid_credentials` |
+  
+  The same message is returned for a wrong email and a wrong password. **It doesn't say which field is wrong**, so nobody can guess which emails have an account
+  
+  The backend doesn't have this endpoint yet, so getting `404` is normal
+}
